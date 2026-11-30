@@ -2,6 +2,12 @@
 
 2026 m. lapkritis
 
+## Trumpai
+
+Sukūriau svetainei naują, vientisą išvaizdą jūsų logotipo spalvomis – ji atrodo šiuolaikiškai ir vienodai gerai veikia kompiuteryje bei telefone. Pašalinau nereikalingas puošmenas, kad lankytojas iš karto matytų, ką darote, kur esate ir kaip su jumis susisiekti. Sutvarkiau rezervacijos ir kontaktų langus, galeriją bei visų septynių paslaugų puslapius. Paruošiau svetainę taip, kad ją lengviau rastų žmonės, ieškantys autoserviso Vaidotuose, Vilniuje, Pagiriuose, Baltojoje Vokėje, Trakų Vokėje ir Paneriuose. Taip pat atnaujinau svetainės failus ir sutvarkiau saugumo spragas.
+
+## Plačiau
+
 Šiame etape svetainė gavo naują išvaizdą ir buvo paruošta tam, kad ją dažniau rastų žmonės, ieškantys autoserviso internete. Žemiau – kas pasikeitė ir kam to reikėjo.
 
 ## 1. Nauja išvaizda

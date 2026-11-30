@@ -16,7 +16,7 @@ Rules:
 Statuses: none
 Relations: none
 Rules:
-- username is unique; a default admin row is seeded on every start if absent (2026-11-30; from: code; untested)
+- username is unique; the admin comes from ADMIN_USERNAME / ADMIN_PASSWORD (min 10 chars): set = created or its password replaced on every start; unset or too short = nothing created or changed, a warning is logged (2026-11-30; from: task; L0; untested)
 - Login with a wrong user or password returns the same 401; success returns a JWT valid 1h (2026-11-30; from: code; untested)
 - Protected routes: no Bearer token 401, invalid or expired token 403 (2026-11-30; from: code; untested)
 

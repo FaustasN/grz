@@ -5,8 +5,10 @@ const saltRounds = 10;
 
 dotenv.config();
 const db = new Database('reservations.db');
-const username = "admin";
-const password = await bcrypt.hash("adm1n", saltRounds);
+// The admin account comes from the environment, never from the code.
+const adminUsername = process.env.ADMIN_USERNAME || 'admin';
+const adminPassword = process.env.ADMIN_PASSWORD;
+const MIN_ADMIN_PASSWORD_LENGTH = 10;
 
 // Enable foreign keys
 db.pragma('foreign_keys = ON');
@@ -41,10 +43,19 @@ db.prepare(`
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
   `).run();
+if (adminPassword && adminPassword.length >= MIN_ADMIN_PASSWORD_LENGTH) {
+  // ADMIN_PASSWORD is the source of truth: it creates the admin or replaces its password on every start.
+  const hash = await bcrypt.hash(adminPassword, saltRounds);
   db.prepare(`
-  INSERT OR IGNORE INTO admin (username, password)
-        VALUES (?, ?);
-  `).run(username, password);
+    INSERT INTO admin (username, password) VALUES (?, ?)
+    ON CONFLICT(username) DO UPDATE SET password = excluded.password;
+  `).run(adminUsername, hash);
+} else {
+  console.warn(
+    `ADMIN_PASSWORD is not set or is shorter than ${MIN_ADMIN_PASSWORD_LENGTH} characters: ` +
+      'no admin account was created or updated. An admin row created by an older version keeps its old password until ADMIN_PASSWORD is set.'
+  );
+}
 
 export default db;
 
