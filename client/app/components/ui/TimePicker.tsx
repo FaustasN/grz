@@ -66,7 +66,7 @@ export default function TimePicker({ selectedTime, onTimeSelect, reservedTimes =
   };
 
   return (
-    <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+    <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
       <div className="flex items-center gap-2 mb-4">
         <Clock size={20} className="text-gray-600" />
         <h3 className="text-lg font-semibold text-gray-800">Pasirinkite laiką</h3>
@@ -86,14 +86,13 @@ export default function TimePicker({ selectedTime, onTimeSelect, reservedTimes =
                   onClick={() => !allTimesReserved && handleHourChange(hour)}
                   disabled={allTimesReserved}
                   className={`
-                    p-3 rounded-lg text-center transition-all duration-200 font-medium
+                    p-3 rounded-full text-center transition-all duration-200 font-medium
                     ${allTimesReserved 
                       ? 'bg-gray-200 text-gray-400 cursor-not-allowed' 
                       : hours === hour 
                         ? 'bg-gray-800 text-white' 
                         : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
                     }
-                    ${!allTimesReserved && 'active:scale-95'}
                   `}
                 >
                   {hour}
@@ -116,14 +115,13 @@ export default function TimePicker({ selectedTime, onTimeSelect, reservedTimes =
                   onClick={() => !reserved && handleMinuteChange(minute)}
                   disabled={reserved}
                   className={`
-                    p-3 rounded-lg text-center transition-all duration-200 font-medium relative
+                    p-3 rounded-full text-center transition-all duration-200 font-medium relative
                     ${reserved 
                       ? 'bg-gray-200 text-gray-400 cursor-not-allowed' 
                       : minutes === minute 
                         ? 'bg-gray-800 text-white' 
                         : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
                     }
-                    ${!reserved && 'active:scale-95'}
                   `}
                 >
                   {minute}
@@ -133,7 +131,7 @@ export default function TimePicker({ selectedTime, onTimeSelect, reservedTimes =
           </div>
         </div>
 
-        <div className="mt-4 p-4 bg-gray-50 rounded-lg text-center">
+        <div className="mt-4 p-4 bg-surface rounded-2xl text-center">
           <p className="text-sm text-gray-600 mb-1">Pasirinktas laikas</p>
           <p className="text-2xl font-bold text-gray-800">{hours}:{minutes}</p>
         </div>

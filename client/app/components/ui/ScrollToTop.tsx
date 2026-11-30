@@ -32,7 +32,7 @@ export default function ScrollToTop() {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 bg-gray-800 hover:bg-gray-700 text-white p-3 sm:p-4 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110 z-50 group animate-fade-in"
+          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 bg-ink hover:bg-brand text-white p-3 sm:p-4 rounded-full shadow-lg transition-colors duration-300 z-50 group"
           aria-label="Grįžti į viršų"
         >
           <svg

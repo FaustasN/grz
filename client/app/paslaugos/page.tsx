@@ -1,206 +1,60 @@
 'use client';
 
+import { Phone } from 'lucide-react';
 import { useScrollAnimation } from '../components/utils/useScrollAnimation';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
-import Link from 'next/link';
-import Image from 'next/image';
-import { getServiceImage } from '../components/utils/servicesConfig';
+import ServicesShowcase from '../components/services/ServicesShowcase';
+import Button from '../components/ui/Button';
+import { SectionLabel } from '../components/ui/Stripes';
 import ScrollToTop from '../components/ui/ScrollToTop';
 import PrivacyPolicy from '../components/forms/PrivacyPolicy';
+import { breadcrumbJsonLd } from '../lib/seo';
 
 export default function ServicesPage() {
   const containerRef = useScrollAnimation();
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Pradžia", path: "/" },
+              { name: "Paslaugos", path: "/paslaugos" },
+            ])
+          ).replace(/</g, "\\u003c"),
+        }}
+      />
       <Header />
-      <main className="pt-40 pb-20 px-4 bg-gray-50" ref={containerRef as React.RefObject<HTMLElement>}>
-        <h1 className="md:text-6xl font-bold text-gray-800 mb-8 sm:mb-10 text-center">
-          Autovaldika autoserviso paslaugos Vaidotuose
-        </h1>
-      <div className="container mx-auto max-w-6xl">
-      <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3">
-          <Link
-            href="/paslaugos/diagnostika"
-            className="block w-full scroll-animate scroll-animate-delay-0"
-          >
-            <div className="relative rounded-2xl overflow-hidden transition-all duration-300 group hover:shadow-2xl hover:-translate-y-1 cursor-pointer aspect-[16/9] min-h-[170px] sm:min-h-[210px]">
-              <Image
-                src={getServiceImage('diagnostics')}
-                alt="Kompiuterinė diagnostika"
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 group-hover:from-black/80 group-hover:via-black/50 group-hover:to-black/30 transition-all duration-300 z-10" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-20">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg">
-                  Kompiuterinė diagnostika
-                </h3>
-              </div>
-            </div>
-          </Link>
+      <main
+        className="overflow-x-clip bg-surface px-4 pb-20 pt-32 sm:pt-40"
+        ref={containerRef as React.RefObject<HTMLElement>}
+      >
+        <div className="container mx-auto max-w-6xl">
+          <div className="scroll-animate mb-10 sm:mb-14">
+            <SectionLabel>Paslaugos</SectionLabel>
+            <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.03] tracking-tight text-ink sm:text-5xl md:text-6xl">
+              Autovaldika autoserviso paslaugos Vaidotuose
+            </h1>
+          </div>
 
-          <Link
-            href="/paslaugos/tepalu-keitimas"
-            className="block w-full scroll-animate scroll-animate-delay-200"
-          >
-            <div className="relative rounded-2xl overflow-hidden transition-all duration-300 group hover:shadow-2xl hover:-translate-y-1 cursor-pointer aspect-[16/9] min-h-[170px] sm:min-h-[210px]">
-              <Image
-                src={getServiceImage('oil-change')}
-                alt="Tepalų keitimas"
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 group-hover:from-black/80 group-hover:via-black/50 group-hover:to-black/30 transition-all duration-300 z-10" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-20">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg">
-                  Tepalų keitimas
-                </h3>
-              </div>
-            </div>
-          </Link>
+          <ServicesShowcase />
 
-          <Link
-            href="/paslaugos/3d-ratu-suvedimas"
-            className="block w-full scroll-animate scroll-animate-delay-0"
-          >
-            <div className="relative rounded-2xl overflow-hidden transition-all duration-300 group hover:shadow-2xl hover:-translate-y-1 cursor-pointer aspect-[16/9] min-h-[170px] sm:min-h-[210px]">
-              <Image
-                src={getServiceImage('wheel-alignment')}
-                alt="3D ratų suvedimas"
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 group-hover:from-black/80 group-hover:via-black/50 group-hover:to-black/30 transition-all duration-300 z-10" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-20">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg">
-                  3D ratų suvedimas
-                </h3>
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            href="/paslaugos/vaziuokles-remontas"
-            className="block w-full scroll-animate scroll-animate-delay-200"
-          >
-            <div className="relative rounded-2xl overflow-hidden transition-all duration-300 group hover:shadow-2xl hover:-translate-y-1 cursor-pointer aspect-[16/9] min-h-[170px] sm:min-h-[210px]">
-              <Image
-                src={getServiceImage('suspension-repair')}
-                alt="Važiuoklės remontas"
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 group-hover:from-black/80 group-hover:via-black/50 group-hover:to-black/30 transition-all duration-300 z-10" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-20">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg">
-                  Važiuoklės remontas
-                </h3>
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            href="/paslaugos/stabdziu-remontas"
-            className="block w-full scroll-animate scroll-animate-delay-0"
-          >
-            <div className="relative rounded-2xl overflow-hidden transition-all duration-300 group hover:shadow-2xl hover:-translate-y-1 cursor-pointer aspect-[16/9] min-h-[170px] sm:min-h-[210px]">
-              <Image
-                src={getServiceImage('brake-repair')}
-                alt="Stabdžių remontas"
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 group-hover:from-black/80 group-hover:via-black/50 group-hover:to-black/30 transition-all duration-300 z-10" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-20">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg">
-                  Stabdžių remontas
-                </h3>
-              </div>
-            </div>
-          </Link>
-
-          <Link
-            href="/paslaugos/kebulo-remontas"
-            className="block w-full scroll-animate scroll-animate-delay-200"
-          >
-            <div className="relative rounded-2xl overflow-hidden transition-all duration-300 group hover:shadow-2xl hover:-translate-y-1 cursor-pointer aspect-[16/9] min-h-[170px] sm:min-h-[210px]">
-              <Image
-                src={getServiceImage('body-repair')}
-                alt='Kėbulų remontas / „Meninis lyginimas“'
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 group-hover:from-black/80 group-hover:via-black/50 group-hover:to-black/30 transition-all duration-300 z-10" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-20">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg">
-                  Kėbulų remontas / „Meninis lyginimas“
-                </h3>
-              </div>
-            </div>
-          </Link>
-          <Link
-            href="/paslaugos/zibintu-remontas"
-            className="block w-full scroll-animate scroll-animate-delay-200"
-          >
-            <div className="relative rounded-2xl overflow-hidden transition-all duration-300 group hover:shadow-2xl hover:-translate-y-1 cursor-pointer aspect-[16/9] min-h-[170px] sm:min-h-[210px]">
-              <Image
-                src={getServiceImage('headlight-repair')}
-                alt='Žibintų remontas'
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 group-hover:from-black/80 group-hover:via-black/50 group-hover:to-black/30 transition-all duration-300 z-10" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-20">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg">
-                  Žibintų remontas
-                </h3>
-              </div>
-            </div>
-          </Link>
-          <a
-            href="tel:+37061881791"
-            className="block w-full scroll-animate scroll-animate-delay-200"
-          >
-            <div className="relative rounded-2xl overflow-hidden transition-all duration-300 group hover:shadow-2xl hover:-translate-y-1 cursor-pointer aspect-[16/9] min-h-[170px] sm:min-h-[210px]">
-              <Image
-                src={getServiceImage('other-services')}
-                alt='Trūksta paslaugų? Skambinkite mums'  
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 group-hover:from-black/80 group-hover:via-black/50 group-hover:to-black/30 transition-all duration-300 z-10" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 z-20">
-                <h3 className="text-base sm:text-lg md:text-xl font-bold text-white drop-shadow-lg">
-                 Trūksta paslaugų? Susisiekite su mumis
-                </h3>
-              </div>
-            </div>
-          </a>
-        </div>
+          <div className="scroll-animate mt-14 flex flex-col gap-5 rounded-3xl bg-ink p-8 sm:mt-20 sm:flex-row sm:items-center sm:justify-between sm:p-12">
+            <p className="font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
+              Trūksta paslaugų? Susisiekite su mumis
+            </p>
+            <Button href="tel:+37061881791" size="lg" className="w-full sm:w-auto">
+              <Phone size={20} aria-hidden="true" />
+              +370 618 81791
+            </Button>
+          </div>
         </div>
         <PrivacyPolicy />
-        </main>
+      </main>
       <Footer />
       <ScrollToTop />
     </>
   );
 }
-
-

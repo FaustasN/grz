@@ -40,12 +40,12 @@ export default function ContactSection() {
   return (
     <section className="py-12 sm:py-16 md:py-20 px-4 bg-white scroll-mt-32 sm:scroll-mt-60">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-10 sm:mb-12 md:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-3 sm:mb-4">
+        <div className="mb-10 sm:mb-14">
+          <h2 className="text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl">
             Kontaktai
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">
-            Susisiekite su mumis telefonu arba atvykite į mūsų servisą
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
+            Susisiekite su mumis telefonu arba atvykite į mūsų servisą. Pas mus patogu atvykti iš Pagirių, Baltosios Vokės, Trakų Vokės ir Panerių.
           </p>
         </div>
 
@@ -54,10 +54,10 @@ export default function ContactSection() {
             {contactInfo.map((info, index) => (
               <div
                 key={index}
-                className="group flex items-start gap-3 sm:gap-4 p-4 sm:p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-all duration-300 hover:shadow-lg"
+                className="group flex items-start gap-3 sm:gap-4 rounded-2xl bg-surface p-5 sm:p-6 transition-colors duration-300 hover:bg-gray-100"
               >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                  <info.icon size={20} className="text-white sm:w-6 sm:h-6" />
+                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-md sm:h-12 sm:w-12">
+                  <info.icon size={20} className="text-brand sm:h-6 sm:w-6" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="text-xs sm:text-sm text-gray-500 mb-1">{info.label}</div>
@@ -80,7 +80,7 @@ export default function ContactSection() {
             ))}
           </div>
 
-          <div className="rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[400px] lg:h-auto lg:min-h-[500px]">
+          <div className="rounded-3xl overflow-hidden shadow-xl h-[300px] sm:h-[400px] lg:h-auto lg:min-h-[500px]">
             <iframe
               src="https://www.google.com/maps?q=Jaunyst%C4%97s+g.+11A%2C+Vilnius+LT-02236&output=embed"
               width="100%"

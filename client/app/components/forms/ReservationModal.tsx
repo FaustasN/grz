@@ -316,22 +316,22 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
 
       <div className="relative flex min-h-screen items-center justify-center p-4 pointer-events-none">
         <div 
-          className="relative bg-white rounded-2xl shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto custom-scrollbar pointer-events-auto animate-[fadeInUp_0.3s_ease-out]"
+          className="relative bg-white rounded-3xl shadow-xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden pointer-events-auto animate-[fadeInUp_0.3s_ease-out]"
           onClick={(e) => e.stopPropagation()}
-          style={{ scrollbarGutter: 'stable' }}
         >
-          <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-2xl">
-            <h2 className="text-2xl font-bold text-gray-800">
+          <div className="shrink-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-3xl">
+            <h2 className="text-2xl font-semibold text-ink">
               {step === 'success' ? 'Rezervacija sėkmingai išsaugota' : 'Rezervacija'}
             </h2>
             <button
               onClick={handleClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
             >
               <X size={24} />
             </button>
           </div>
 
+          <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
           {step !== 'success' && (
             <div className="px-6 pt-4">
               <div className="flex items-center justify-between mb-2">
@@ -371,10 +371,10 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
                       type="button"
                       onClick={() => setSelectedService(service.id)}
                       className={`
-                        flex flex-col items-start gap-3 p-4 rounded-xl border-2 transition-all duration-200 text-left
+                        flex flex-col items-start gap-3 p-4 rounded-2xl border-2 transition-all duration-200 text-left
                         ${selectedService === service.id
-                          ? 'border-gray-800 bg-gray-50 shadow-md '
-                          : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50 '
+                          ? 'border-gray-800 bg-surface shadow-md '
+                          : 'border-gray-200 hover:border-gray-300 hover:bg-surface '
                         }
                       `}
                     >
@@ -401,7 +401,7 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
                 <button
                   onClick={handleNext}
                   disabled={!selectedService}
-                  className="w-full bg-gray-800 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                  className="w-full bg-ink text-white h-12 rounded-full font-sans font-semibold hover:bg-brand transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                 >
                   Toliau
                 </button>
@@ -421,14 +421,14 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
                 <div className="flex gap-3">
                   <button
                     onClick={handleBack}
-                    className="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-colors"
+                    className="flex-1 border border-ink/25 text-ink h-12 rounded-full font-sans font-semibold hover:border-ink transition-colors"
                   >
                     Atgal
                   </button>
                   <button
                     onClick={handleNext}
                     disabled={!selectedDate}
-                    className="flex-1 bg-gray-800 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                    className="flex-1 bg-ink text-white h-12 rounded-full font-sans font-semibold hover:bg-brand transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                   >
                     Toliau
                   </button>
@@ -475,13 +475,13 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
                 <div className="flex gap-3">
                   <button
                     onClick={handleBack}
-                    className="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-colors"
+                    className="flex-1 border border-ink/25 text-ink h-12 rounded-full font-sans font-semibold hover:border-ink transition-colors"
                   >
                     Atgal
                   </button>
                   <button
                     onClick={handleNext}
-                    className="flex-1 bg-gray-800 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition-colors"
+                    className="flex-1 bg-ink text-white h-12 rounded-full font-sans font-semibold hover:bg-brand transition-colors"
                   >
                     Toliau
                   </button>
@@ -594,7 +594,7 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="flex-1 bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-colors"
+                    className="flex-1 border border-ink/25 text-ink h-12 rounded-full font-sans font-semibold hover:border-ink transition-colors"
                     disabled={isSubmitting}
                   >
                     Atgal
@@ -602,7 +602,7 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 bg-gray-800 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="flex-1 bg-accent text-ink h-12 rounded-full font-sans font-semibold hover:bg-accent-hover transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
@@ -627,7 +627,7 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
                 <h3 className="text-2xl font-bold text-gray-800">
                   Rezervacija sėkmingai išsaugota
                 </h3>
-                <div className="bg-gray-50 rounded-xl p-4 space-y-2 text-left">
+                <div className="bg-surface rounded-xl p-4 space-y-2 text-left">
                   <p className="text-sm text-gray-600">Rezervacijos detalės:</p>
                   <p className="font-semibold text-gray-800">{formData.name}</p>
                   <p className="text-gray-700">{formData.phone}</p>
@@ -640,12 +640,13 @@ export default function ReservationModal({ isOpen, onClose, onSuccess, initialSe
                 </div>
                 <button
                   onClick={handleClose}
-                  className="w-full bg-gray-800 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition-colors mt-4"
+                  className="w-full bg-ink text-white h-12 rounded-full font-sans font-semibold hover:bg-brand transition-colors mt-4"
                 >
                         Uždaryti
                 </button>
               </div>
             )}
+          </div>
           </div>
         </div>
       </div>

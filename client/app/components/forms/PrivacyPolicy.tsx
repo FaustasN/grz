@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { X, ChevronDown } from 'lucide-react';
+import Button from '../ui/Button';
 
 interface PrivacySection {
   title: string;
@@ -76,75 +77,60 @@ export default function PrivacyPolicy() {
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t-2 border-gray-200 shadow-lg animate-slide-up">
-      <div className="container mx-auto px-4 py-4 max-w-6xl">
-        {!isExpanded ? (
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
-            <div className="flex-1">
-              <p className="text-sm text-gray-700">
-                <span className="font-semibold">Privatumo politika</span>
-                {' '}
-                Šioje svetainėje naudojame slapukus ir renkame asmeninius duomenis. Naudodamiesi mūsų svetaine, sutinkate su privatumo politika.
-              </p>
-            </div>
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <button
-                onClick={() => setIsExpanded(true)}
-                className="flex-1 sm:flex-none px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm font-semibold flex items-center justify-center gap-2"
-              >
-                Daugiau
-                <ChevronDown size={16} />
-              </button>
-              <button
-                onClick={handleAccept}
-                className="flex-1 sm:flex-none px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors text-sm font-semibold"
-              >
-                Gerai
-              </button>
-            </div>
+    <div
+      className={`fixed z-[60] inset-x-3 bottom-3 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-full rounded-3xl bg-white p-4 sm:p-5 shadow-xl ring-1 ring-ink/10 ${
+        isExpanded ? 'sm:max-w-xl' : 'sm:max-w-md'
+      }`}
+    >
+      {!isExpanded ? (
+        <>
+          <h2 className="font-display text-lg font-semibold text-ink">Privatumo politika</h2>
+          <p className="mt-1 text-sm leading-relaxed text-gray-600">
+            Šioje svetainėje naudojame slapukus ir renkame asmeninius duomenis. Naudodamiesi mūsų svetaine, sutinkate su privatumo politika.
+          </p>
+          <div className="mt-4 flex gap-2">
+            <Button variant="outline" className="flex-1" onClick={() => setIsExpanded(true)}>
+              Daugiau
+              <ChevronDown size={16} />
+            </Button>
+            <Button className="flex-1" onClick={handleAccept}>
+              Gerai
+            </Button>
           </div>
-        ) : (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-800">Privatumo politika</h3>
-              <button
-                onClick={() => setIsExpanded(false)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-                aria-label="Uždaryti"
-              >
-                <X size={20} className="text-gray-600" />
-              </button>
-            </div>
-            <div className="max-h-96 overflow-y-auto pr-2 custom-scrollbar border border-gray-200 rounded-lg p-4 bg-gray-50">
-              <div className="text-gray-700">
-                {privacySections.map((section, index) => (
-                  <div key={index} className="mb-4">
-                    <h3 className="text-base font-bold mt-4 mb-2 text-gray-800">
-                      {section.title}
-                    </h3>
-                    <ul className="list-disc ml-6 mb-3 space-y-1">
-                      {section.items.map((item, itemIndex) => (
-                        <li key={itemIndex} className="text-sm">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+        </>
+      ) : (
+        <>
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-xl font-semibold text-ink">Privatumo politika</h2>
+            <button
+              onClick={() => setIsExpanded(false)}
+              className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-surface"
+              aria-label="Uždaryti"
+            >
+              <X size={20} className="text-gray-600" />
+            </button>
+          </div>
+          <div className="custom-scrollbar mt-4 max-h-[50vh] overflow-y-auto rounded-2xl bg-surface p-4">
+            {privacySections.map((section, index) => (
+              <div key={index}>
+                <h3 className="text-base font-semibold text-ink mt-4 first:mt-0 mb-2">
+                  {section.title}
+                </h3>
+                <ul className="list-disc ml-6 space-y-1">
+                  {section.items.map((item, itemIndex) => (
+                    <li key={itemIndex} className="text-sm leading-relaxed text-gray-700">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-            <div className="flex justify-end pt-2 border-t border-gray-200">
-              <button
-                onClick={handleAccept}
-                className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors font-semibold"
-              >
-                Perskaičiau ir susipažinau
-              </button>
-            </div>
+            ))}
           </div>
-        )}
-      </div>
+          <div className="mt-4 flex justify-end">
+            <Button onClick={handleAccept}>Perskaičiau ir susipažinau</Button>
+          </div>
+        </>
+      )}
     </div>
   );
 }
-

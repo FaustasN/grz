@@ -20,7 +20,7 @@ export default function ArticlePage() {
     return (
       <>
         <Header />
-        <main className="pt-40 pb-20 px-4 bg-gray-50">
+        <main className="pt-40 pb-20 px-4 bg-surface">
           <div className="container mx-auto max-w-4xl text-center">
             <h1 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">
               Straipsnis nerastas
@@ -39,10 +39,10 @@ export default function ArticlePage() {
   return (
     <>
       <Header />
-      <main className="pt-40 pb-20 px-4 bg-gray-50" ref={containerRef as React.RefObject<HTMLElement>}>
+      <main className="pt-40 pb-20 px-4 bg-surface" ref={containerRef as React.RefObject<HTMLElement>}>
         <div className="container mx-auto max-w-4xl">
 
-          <article className="bg-white rounded-2xl overflow-hidden shadow-lg">
+          <article className="bg-white rounded-3xl overflow-hidden shadow-lg">
             {article.image && (
               <div className="relative w-full h-64 sm:h-80 md:h-96 overflow-hidden">
                 <Image

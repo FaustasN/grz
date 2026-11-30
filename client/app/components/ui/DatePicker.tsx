@@ -98,14 +98,13 @@ export default function DatePicker({ selectedDate, onDateSelect, reservedDates =
           onClick={() => !disabled && onDateSelect(date)}
           disabled={disabled}
           className={`
-            p-2 rounded-lg text-center transition-all duration-200 font-medium
+            p-2 rounded-full text-center transition-all duration-200 font-medium
             ${disabled 
               ? 'bg-gray-200 text-gray-400 cursor-not-allowed' 
               : selected
                 ? 'bg-gray-800 text-white hover:bg-gray-700 cursor-pointer'
                 : 'bg-gray-50 text-gray-700 hover:bg-gray-100 cursor-pointer'
             }
-            ${!disabled && !selected ? 'active:scale-95' : ''}
           `}
         >
           {day}
@@ -117,11 +116,11 @@ export default function DatePicker({ selectedDate, onDateSelect, reservedDates =
   };
 
   return (
-    <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+    <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-200">
       <div className="flex items-center justify-between mb-4">
         <button
           onClick={previousMonth}
-          className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+          className="p-2 hover:bg-gray-100 rounded-full transition-colors"
           aria-label="Ankstesnis mėnuo"
         >
           <ChevronLeft size={20} />
@@ -133,7 +132,7 @@ export default function DatePicker({ selectedDate, onDateSelect, reservedDates =
         
         <button
           onClick={nextMonth}
-          className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+          className="p-2 hover:bg-gray-100 rounded-full transition-colors"
           aria-label="Kitas mėnuo"
         >
           <ChevronRight size={20} />
