@@ -14,7 +14,7 @@ export const metadata = buildMetadata({
   description:
     'Autoservisas Vaidotuose: kompiuterinė diagnostika, tepalų keitimas, 3D ratų suvedimas, važiuoklės, stabdžių ir kėbulo remontas. Skambinkite +370 618 81791.',
   keywords:
-    'autoservisas Vaidotuose, automobilių servisas Vaidotai, auto servisas Vilnius, automobilių remontas, Autovaldika',
+    'autoservisas Vaidotuose, automobilių servisas Vaidotai, auto servisas Vilnius, automobilių remontas, autoservisas Pagiriai, autoservisas Baltoji Vokė, autoservisas Trakų Vokė, autoservisas Paneriai, Autovaldika',
 });
 
 export default async function HomePage() {

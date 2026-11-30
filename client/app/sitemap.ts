@@ -20,18 +20,18 @@ const serviceSlugs = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const LAST_MODIFIED = new Date('2026-11-30');
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified: now,
+    lastModified: LAST_MODIFIED,
     changeFrequency: route.changefreq,
     priority: route.priority,
   }));
 
   const serviceEntries: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
     url: `${baseUrl}/paslaugos/${slug}`,
-    lastModified: now,
+    lastModified: LAST_MODIFIED,
     changeFrequency: 'monthly',
     priority: 0.8,
   }));

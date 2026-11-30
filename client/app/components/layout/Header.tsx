@@ -1,36 +1,33 @@
-
-
 import { Phone } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import Button from '../ui/Button';
 
 export default function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300">
-      <div className="container mx-auto px-4 py-3 sm:py-4 flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <Link href="/">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-ink/[0.06] bg-white/90 py-2 pl-5 pr-2 shadow-lg backdrop-blur-md">
+        <Link href="/" className="block shrink-0">
           <Image
-              src="/transperent_logo.webp"
-              alt="Autovaldika logotipas"
-              width={150}
-              height={150}
-              priority
-              sizes="(max-width: 640px) 120px, 150px"
-              
-            />
-          </Link>
-        </div>
-        <div className="flex items-center gap-3">
+            src="/transperent_logo.webp"
+            alt="Autovaldika logotipas"
+            width={1122}
+            height={222}
+            priority
+            sizes="(max-width: 640px) 150px, 190px"
+            className="h-[28px] w-auto sm:h-[34px]"
+          />
+        </Link>
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href="https://www.facebook.com/profile.php?id=100065069947682#"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-10 sm:h-11 items-center justify-center bg-gray-800 text-white px-3 sm:px-4 rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-105 active:scale-95 shadow-md"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-brand transition-colors duration-200 hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             aria-label="Facebook"
           >
             <svg
-              className="w-5 h-5 sm:w-6 sm:h-6 text-white"
+              className="h-5 w-5"
               fill="currentColor"
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
@@ -38,14 +35,10 @@ export default function Header() {
               <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
             </svg>
           </Link>
-          <Link
-            href="tel:+37061881791"
-            className="flex h-10 sm:h-11 items-center gap-2 bg-gray-800 text-white px-4 sm:px-6 rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-105 active:scale-95 shadow-md text-sm sm:text-base font-semibold"
-          >
-            <Phone size={18} className="sm:hidden" />
-            <Phone size={20} className="hidden sm:block" />
+          <Button href="tel:+37061881791" variant="dark" aria-label="Skambinti +370 618 81791">
+            <Phone size={18} aria-hidden="true" />
             <span className="hidden sm:inline">Skambinti</span>
-          </Link>
+          </Button>
         </div>
       </div>
     </header>

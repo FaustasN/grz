@@ -1,22 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Design tokens. Colours are sampled from the Autovaldika logo
+ * (navy #183880, orange #e07818) so the logo and the UI read as one system.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-brand: #183880;
+  --color-ink: #0d1b3e;
+  --color-accent: #e07818;
+  --color-accent-hover: #ee8a2c;
+
+  /* Neutrals tinted towards the logo navy; existing gray-* classes inherit them. */
+  --color-gray-50: #f5f7fa;
+  --color-gray-100: #eceff5;
+  --color-gray-200: #dde2ec;
+  --color-gray-300: #c3cad9;
+  --color-gray-400: #8e98b0;
+  --color-gray-500: #66708a;
+  --color-gray-600: #485270;
+  --color-gray-700: #2c3a5e;
+  --color-gray-800: #14264f;
+  --color-gray-900: #0d1b3e;
+  --color-gray-950: #081229;
+
+  --color-surface: #f4f6fb;
+  --color-accent-soft: #fdf1e4;
+
+  /* Soft corners and diffuse shadows across the site. */
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-md: 0 1px 2px rgb(13 27 62 / 0.05), 0 4px 10px -2px rgb(13 27 62 / 0.06);
+  --shadow-lg: 0 2px 6px rgb(13 27 62 / 0.04), 0 14px 32px -10px rgb(13 27 62 / 0.12);
+  --shadow-xl: 0 4px 10px rgb(13 27 62 / 0.04), 0 24px 48px -16px rgb(13 27 62 / 0.16);
+  --shadow-2xl: 0 8px 16px rgb(13 27 62 / 0.05), 0 36px 72px -24px rgb(13 27 62 / 0.22);
 }
 
 html {
@@ -24,11 +48,21 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-gray-900);
 }
 
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.005em;
+  }
+}
+
+/* Used by the reservation and contact modals. */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -46,5 +80,43 @@ body {
   }
   to {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin rounded scrollbar for scroll areas inside rounded cards and modals. */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(13 27 62 / 0.22);
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(13 27 62 / 0.4);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(13 27 62 / 0.22) transparent;
   }
 }

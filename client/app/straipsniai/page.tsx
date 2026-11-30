@@ -15,9 +15,9 @@ export default function ArticlesPage() {
   return (
     <>
       <Header />
-      <main className="pt-40 pb-20 px-4 bg-gray-50" ref={containerRef as React.RefObject<HTMLElement>}>
+      <main className="pt-40 pb-20 px-4 bg-surface" ref={containerRef as React.RefObject<HTMLElement>}>
         <div className="container mx-auto max-w-6xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-800 mb-8 sm:mb-10 text-center">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-ink mb-8 sm:mb-10 text-center">
             Straipsniai
           </h1>
 
@@ -33,10 +33,10 @@ export default function ArticlesPage() {
                 <Link
                   key={article.id}
                   href={`/straipsniai/${article.id}`}
-                  className="block scroll-animate scroll-animate-delay-0"
+                  className="block scroll-animate"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <article className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
+                  <article className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col">
                     {article.image && (
                       <div className="relative w-full h-48 sm:h-56 overflow-hidden">
                         <Image

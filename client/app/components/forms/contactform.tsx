@@ -147,22 +147,22 @@ export default function ContactFormModal({ isOpen, onClose, onSuccess }: Contact
 
       <div className="relative flex min-h-screen items-center justify-center p-4 pointer-events-none">
         <div 
-          className="relative bg-white rounded-2xl shadow-xl max-w-[400px] w-full max-h-[90vh] overflow-y-auto custom-scrollbar pointer-events-auto animate-[fadeInUp_0.3s_ease-out]"
+          className="relative bg-white rounded-3xl shadow-xl max-w-[400px] w-full max-h-[90vh] flex flex-col overflow-hidden pointer-events-auto animate-[fadeInUp_0.3s_ease-out]"
           onClick={(e) => e.stopPropagation()}
-          style={{ scrollbarGutter: 'stable' }}
         >
-          <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-2xl">
-            <h2 className="text-2xl font-bold text-gray-800">
+          <div className="shrink-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-3xl">
+            <h2 className="text-2xl font-semibold text-ink">
               {success ? '' : 'Susisieksime su jumis'}
             </h2>
             <button
               onClick={handleClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
             >
               <X size={24} />
             </button>
           </div>
 
+          <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
           <div className="px-6 pb-6">
             {success ? (
               <div className="text-center py-8 space-y-4">
@@ -179,7 +179,7 @@ export default function ContactFormModal({ isOpen, onClose, onSuccess }: Contact
                 </p>
                 <button
                   onClick={handleClose}
-                  className="w-full bg-gray-800 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition-colors mt-4"
+                  className="w-full bg-ink text-white h-12 rounded-full font-sans font-semibold hover:bg-brand transition-colors mt-4"
                 >
                   Uždaryti
                 </button>
@@ -242,7 +242,7 @@ export default function ContactFormModal({ isOpen, onClose, onSuccess }: Contact
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gray-800 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full bg-accent text-ink h-12 rounded-full font-sans font-semibold hover:bg-accent-hover transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -255,6 +255,7 @@ export default function ContactFormModal({ isOpen, onClose, onSuccess }: Contact
                 </button>
               </form>
             )}
+          </div>
           </div>
         </div>
       </div>
